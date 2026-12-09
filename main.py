@@ -1,3 +1,7 @@
-import os
-_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "design_bot_free-1.txt")
-exec(compile(open(_p, encoding="utf-8").read(), _p, "exec"))
+```python
+import glob, os
+here = os.path.dirname(os.path.abspath(__file__))
+files = glob.glob(os.path.join(here, "design_bot_free*.txt"))
+files.sort(key=os.path.getsize, reverse=True)
+exec(compile(open(files[0], encoding="utf-8").read(), files[0], "exec"))
+```
